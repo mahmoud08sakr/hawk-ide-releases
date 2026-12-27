@@ -355,23 +355,81 @@
       .notes-box {
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 18px 20px;
+        border-radius: 14px;
+        padding: 22px 24px;
         font-size: 13px;
         color: var(--muted);
       }
 
-      .notes-box h3 {
+      .notes-box h2 {
         color: #ffffff;
-        font-size: 15px;
-        margin-bottom: 8px;
+        font-size: 18px;
+        margin-bottom: 6px;
       }
 
-      .notes-box ul {
+      .notes-intro {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+
+      .guide-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .guide-card {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .guide-card h3 {
+        color: #ffffff;
+        font-size: 14.5px;
+        margin: 0;
+      }
+
+      .guide-steps {
         padding-left: 18px;
         display: flex;
         flex-direction: column;
+        gap: 8px;
+        font-size: 12.5px;
+        color: var(--text);
+      }
+
+      .guide-steps li {
+        line-height: 1.5;
+      }
+
+      .guide-note {
+        font-size: 12px;
+        color: var(--muted);
+        background: rgba(91, 140, 255, 0.08);
+        border: 1px solid rgba(91, 140, 255, 0.25);
+        border-radius: 8px;
+        padding: 10px 12px;
+      }
+
+      .ai-setup-strip {
+        margin-top: 4px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
         gap: 6px;
+      }
+
+      .ai-setup-strip h3 {
+        color: #ffffff;
+        font-size: 14px;
       }
 
       code {
@@ -527,23 +585,76 @@
       </section>
 
       <section id="install-tips" class="notes-box">
-        <h3>Quick First-Time Launch Notes</h3>
-        <ul>
-          <li>
-            <strong>Windows:</strong> If SmartScreen shows a notice for an indie app, click
-            <em>More info</em> → <em>Run anyway</em>.
-          </li>
-          <li>
-            <strong>macOS:</strong> After dragging to Applications, if macOS says the developer
-            is unverified, right-click <code>Hawk IDE.app</code> → <em>Open</em> (or run
-            <code>xattr -cr "/Applications/Hawk IDE.app"</code>).
-          </li>
-          <li>
-            <strong>Linux:</strong> Install the <code>.deb</code> with
-            <code>sudo apt install ./Hawk*.deb</code>, or make the AppImage executable with
-            <code>chmod +x Hawk*.AppImage &amp;&amp; ./Hawk*.AppImage</code>.
-          </li>
-        </ul>
+        <h2>Step-by-Step Installation Guide</h2>
+        <p class="notes-intro">
+          Follow the steps for your operating system below so Hawk IDE installs and opens smoothly on the first try.
+        </p>
+
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h3>Windows (10 / 11)</h3>
+            <ol class="guide-steps">
+              <li>Click <strong>Windows Setup (.exe)</strong> above to download the installer.</li>
+              <li>Double-click <code>Hawk.IDE_0.2.0_x64-setup.exe</code>.</li>
+              <li>
+                If Windows SmartScreen shows <em>"Windows protected your PC"</em>, click
+                <strong>More info</strong> → <strong>Run anyway</strong>.
+              </li>
+              <li>Finish the setup wizard and open <strong>Hawk IDE</strong> from your Desktop or Start Menu.</li>
+            </ol>
+          </div>
+
+          <div class="guide-card">
+            <h3>macOS (Apple Silicon &amp; Intel)</h3>
+            <ol class="guide-steps">
+              <li>
+                <strong>Fastest (Recommended — no warning):</strong> Open <strong>Terminal</strong> on your Mac and run:
+                <div class="cmd-copy-box" style="margin-top: 6px;">
+                  <code id="guide-mac-curl">curl -fsSL https://mahmoud08sakr.github.io/hawk-ide-releases/install.sh | bash</code>
+                  <button type="button" class="copy-btn" data-copy-target="guide-mac-curl">Copy</button>
+                </div>
+              </li>
+              <li>
+                <strong>Manual .dmg option:</strong> Open the <code>.dmg</code>, drag <strong>Hawk IDE</strong> into <strong>Applications</strong>.
+                If macOS says <em>"Hawk IDE is damaged and can't be opened"</em>, run this once in Terminal:
+                <div class="cmd-copy-box" style="margin-top: 6px;">
+                  <code id="guide-mac-xattr">xattr -cr "/Applications/Hawk IDE.app" &amp;&amp; open "/Applications/Hawk IDE.app"</code>
+                  <button type="button" class="copy-btn" data-copy-target="guide-mac-xattr">Copy</button>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="guide-card">
+            <h3>Linux (Ubuntu / Debian / Any)</h3>
+            <ol class="guide-steps">
+              <li>
+                <strong>1-Line Install:</strong>
+                <div class="cmd-copy-box" style="margin-top: 6px;">
+                  <code id="guide-linux-curl">curl -fsSL https://mahmoud08sakr.github.io/hawk-ide-releases/install.sh | bash</code>
+                  <button type="button" class="copy-btn" data-copy-target="guide-linux-curl">Copy</button>
+                </div>
+              </li>
+              <li>
+                <strong>Ubuntu / Debian (.deb):</strong>
+                <code>sudo apt install ./Hawk.IDE*.deb</code>
+              </li>
+              <li>
+                <strong>Any Distro (.AppImage):</strong>
+                <code>chmod +x Hawk.IDE*.AppImage &amp;&amp; ./Hawk.IDE*.AppImage</code>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="ai-setup-strip">
+          <h3>Quick AI Setup Inside Hawk IDE</h3>
+          <div class="guide-note">
+            <strong>100% Free Local AI:</strong> Install <a href="https://ollama.com" target="_blank" rel="noreferrer" style="color: #93c5fd;">Ollama</a> and run <code>ollama pull qwen2.5-coder:7b</code> — Hawk IDE connects automatically.
+            &nbsp;|&nbsp;
+            <strong>No GPU?</strong> Switch the AI panel to <strong>Free Cloud</strong> (OpenRouter <code>:free</code>, Groq, GitHub Models) or <strong>Gemini</strong> and paste a free API key in the gear ⚙️ menu.
+          </div>
+        </div>
       </section>
 
       <footer>
