@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./hawk-ide-logo.png" />
+    <title>Download Hawk IDE — AI Desktop Code Editor</title>
+    <style>
+      :root {
+        --bg: #080c14;
+        --surface: #101624;
+        --surface-2: #151d2f;
+        --border: #222e46;
+        --text: #e2e8f4;
+        --muted: #8b9bb8;
+        --accent: #5b8cff;
+        --accent-2: #8b5cf6;
+        --success: #3dd6a5;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        background: radial-gradient(ellipse at top, rgba(91, 140, 255, 0.16), transparent 55%),
+          radial-gradient(ellipse at bottom right, rgba(139, 92, 246, 0.12), transparent 50%),
+          var(--bg);
+        color: var(--text);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 56px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 18px;
+        font-weight: 700;
+        color: #ffffff;
+        text-decoration: none;
+      }
+
+      .brand img {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        box-shadow: 0 4px 18px rgba(91, 140, 255, 0.35);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+
+      .nav-link {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .nav-link:hover {
+        color: #ffffff;
+      }
+
+      .hero {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 48px;
+      }
+
+      .hero-logo {
+        width: 96px;
+        height: 96px;
+        border-radius: 24px;
+        padding: 2px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        box-shadow: 0 16px 48px rgba(91, 140, 255, 0.38);
+      }
+
+      .hero-logo img {
+        width: 100%;
+        height: 100%;
+        border-radius: 22px;
+        display: block;
+      }
+
+      .version-pill {
+        font-size: 12px;
+        font-weight: 600;
+        color: #c7d7ff;
+        background: rgba(91, 140, 255, 0.14);
+        border: 1px solid rgba(91, 140, 255, 0.35);
+        padding: 4px 12px;
+        border-radius: 999px;
+      }
+
+      h1 {
+        font-size: clamp(32px, 5vw, 52px);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: #ffffff;
+      }
+
+      .hero p {
+        max-width: 620px;
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      .primary-download-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+      }
+
+      .primary-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #ffffff;
+        text-decoration: none;
+        padding: 14px 28px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 700;
+        box-shadow: 0 10px 30px rgba(91, 140, 255, 0.4);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .primary-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 36px rgba(91, 140, 255, 0.55);
+      }
+
+      .detected-note {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .os-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+        margin-bottom: 52px;
+      }
+
+      .os-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        transition: border-color 0.15s ease;
+      }
+
+      .os-card.recommended {
+        border-color: var(--accent);
+        background: linear-gradient(180deg, rgba(91, 140, 255, 0.08), var(--surface));
+      }
+
+      .os-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .os-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .os-tag {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--success);
+        background: rgba(61, 214, 165, 0.12);
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+
+      .os-desc {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .dl-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: auto;
+      }
+
+      .dl-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        color: #ffffff;
+        text-decoration: none;
+        padding: 10px 14px;
+        border-radius: 9px;
+        font-size: 13.5px;
+        font-weight: 600;
+        transition: all 0.14s ease;
+      }
+
+      .dl-btn:hover {
+        border-color: var(--accent);
+        background: rgba(91, 140, 255, 0.15);
+      }
+
+      .dl-sub {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-bottom: 44px;
+      }
+
+      .feature-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      .feature-card h3 {
+        font-size: 14.5px;
+        color: #ffffff;
+        margin-bottom: 6px;
+      }
+
+      .feature-card p {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .notes-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 20px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .notes-box h3 {
+        color: #ffffff;
+        font-size: 15px;
+        margin-bottom: 8px;
+      }
+
+      .notes-box ul {
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      code {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        padding: 1px 6px;
+        border-radius: 4px;
+        color: #c7d7ff;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+      }
+
+      footer {
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <a class="brand" href="#">
+          <img src="./hawk-ide-logo.png" alt="Hawk IDE" />
+          <span>Hawk IDE</span>
+        </a>
+        <div class="nav-links">
+          <a class="nav-link" id="releases-link" href="#downloads">All Releases</a>
+          <a class="nav-link" id="repo-link" href="#install-tips">Install Tips</a>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-logo">
+          <img src="./hawk-ide-logo.png" alt="Hawk IDE Logo" />
+        </div>
+        <span class="version-pill" id="version-pill">Latest Release</span>
+        <h1>Code Faster with Hawk IDE</h1>
+        <p>
+          Lightweight cross-platform AI desktop code editor with Open VSX Extensions,
+          real-time AI inline autocomplete, a streaming smart terminal, and 100% free
+          Local Ollama + Cloud AI support.
+        </p>
+
+        <div class="primary-download-wrap">
+          <a id="primary-dl" class="primary-btn" href="#downloads">
+            Download Hawk IDE
+          </a>
+          <span class="detected-note" id="detected-note">
+            Detecting your operating system…
+          </span>
+        </div>
+      </section>
+
+      <section id="downloads" class="os-grid">
+        <div class="os-card" id="card-windows">
+          <div class="os-head">
+            <span class="os-title">Windows</span>
+            <span class="os-tag">Windows 10 / 11</span>
+          </div>
+          <p class="os-desc">Native x64 installer with automatic desktop & start menu shortcut.</p>
+          <div class="dl-list" id="links-windows">
+            <a class="dl-btn" href="#" id="win-exe">
+              <span>Windows Setup (.exe)</span>
+              <span class="dl-sub">Recommended</span>
+            </a>
+            <a class="dl-btn" href="#" id="win-msi">
+              <span>Windows MSI (.msi)</span>
+              <span class="dl-sub">Enterprise</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="os-card" id="card-macos">
+          <div class="os-head">
+            <span class="os-title">macOS</span>
+            <span class="os-tag">Apple Silicon & Intel</span>
+          </div>
+          <p class="os-desc">Drag Hawk IDE into Applications from the native .dmg image.</p>
+          <div class="dl-list" id="links-macos">
+            <a class="dl-btn" href="#" id="mac-arm">
+              <span>Apple Silicon (.dmg)</span>
+              <span class="dl-sub">M1 / M2 / M3 / M4</span>
+            </a>
+            <a class="dl-btn" href="#" id="mac-intel">
+              <span>Intel Mac (.dmg)</span>
+              <span class="dl-sub">x86_64</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="os-card" id="card-linux">
+          <div class="os-head">
+            <span class="os-title">Linux</span>
+            <span class="os-tag">Ubuntu / Debian / Any</span>
+          </div>
+          <p class="os-desc">Install via .deb package or run the portable AppImage directly.</p>
+          <div class="dl-list" id="links-linux">
+            <a class="dl-btn" href="#" id="linux-deb">
+              <span>Debian / Ubuntu (.deb)</span>
+              <span class="dl-sub">Recommended</span>
+            </a>
+            <a class="dl-btn" href="#" id="linux-appimage">
+              <span>Portable (.AppImage)</span>
+              <span class="dl-sub">Any Distro</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="features-grid">
+        <div class="feature-card">
+          <h3>Open VSX Extensions</h3>
+          <p>Install VS Code themes, snippets, and languages from Open VSX or any local <code>.vsix</code> file.</p>
+        </div>
+        <div class="feature-card">
+          <h3>AI Tab Autocomplete</h3>
+          <p>Real-time ghost-text inline code completions in any language powered by Ollama, Gemini, Claude, or OpenAI.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Pro AI Terminal</h3>
+          <p>Multi-tab streaming terminal with ANSI colors, path/history autocomplete, and one-click AI error fixing.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Agentic AI Sidebar</h3>
+          <p>Drag &amp; drop files or entire project folders into the AI chat to inspect, refactor, and apply edits directly.</p>
+        </div>
+      </section>
+
+      <section id="install-tips" class="notes-box">
+        <h3>Quick First-Time Launch Notes</h3>
+        <ul>
+          <li>
+            <strong>Windows:</strong> If SmartScreen shows a notice for an indie app, click
+            <em>More info</em> → <em>Run anyway</em>.
+          </li>
+          <li>
+            <strong>macOS:</strong> After dragging to Applications, if macOS says the developer
+            is unverified, right-click <code>Hawk IDE.app</code> → <em>Open</em> (or run
+            <code>xattr -cr "/Applications/Hawk IDE.app"</code>).
+          </li>
+          <li>
+            <strong>Linux:</strong> Install the <code>.deb</code> with
+            <code>sudo apt install ./Hawk*.deb</code>, or make the AppImage executable with
+            <code>chmod +x Hawk*.AppImage &amp;&amp; ./Hawk*.AppImage</code>.
+          </li>
+        </ul>
+      </section>
+
+      <footer>
+        Hawk IDE — Built with Tauri v2, Rust, React &amp; Monaco Editor
+      </footer>
+    </div>
+
+    <script>
+      (async function () {
+        // Optional override: set ?repo=USERNAME/REPO or edit DEFAULT_REPO below
+        const DEFAULT_REPO = 'mahmoud08sakr/hawk-ide-releases';
+
+        function detectRepo() {
+          const urlParams = new URLSearchParams(window.location.search);
+          if (urlParams.get('repo')) return urlParams.get('repo');
+          if (DEFAULT_REPO) return DEFAULT_REPO;
+          const host = window.location.hostname;
+          if (host.endsWith('.github.io')) {
+            const owner = host.replace('.github.io', '');
+            const repo = window.location.pathname.split('/').filter(Boolean)[0] || 'hawk-ide';
+            return owner + '/' + repo;
+          }
+          return '';
+        }
+
+        function detectOS() {
+          const ua = navigator.userAgent.toLowerCase();
+          if (ua.includes('win')) return 'windows';
+          if (ua.includes('mac')) return 'macos';
+          return 'linux';
+        }
+
+        const os = detectOS();
+        const card = document.getElementById('card-' + os);
+        if (card) card.classList.add('recommended');
+
+        const osNames = { windows: 'Windows', macos: 'macOS', linux: 'Linux' };
+        document.getElementById('detected-note').textContent =
+          'Detected OS: ' + osNames[os] + ' · Choose any platform below';
+
+        const repo = detectRepo();
+        const releasesUrl = repo
+          ? 'https://github.com/' + repo + '/releases/latest'
+          : '#downloads';
+
+        document.getElementById('releases-link').href = releasesUrl;
+
+        // Default fallback links to Releases page
+        ['win-exe', 'win-msi', 'mac-arm', 'mac-intel', 'linux-deb', 'linux-appimage'].forEach(
+          (id) => {
+            const el = document.getElementById(id);
+            if (el) el.href = releasesUrl;
+          }
+        );
+
+        const primaryBtn = document.getElementById('primary-dl');
+        primaryBtn.textContent = 'Download Hawk IDE for ' + osNames[os];
+        primaryBtn.href = releasesUrl;
+
+        if (!repo) return;
+
+        try {
+          const res = await fetch('https://api.github.com/repos/' + repo + '/releases/latest');
+          if (!res.ok) return;
+          const release = await res.json();
+          const tag = release.tag_name || 'v0.2.0';
+          document.getElementById('version-pill').textContent = 'Hawk IDE ' + tag;
+
+          const assets = release.assets || [];
+          const findAsset = (pred) => assets.find((a) => pred(a.name.toLowerCase()));
+
+          const winExe = findAsset((n) => n.endsWith('.exe'));
+          const winMsi = findAsset((n) => n.endsWith('.msi'));
+          const macArm = findAsset((n) => n.endsWith('.dmg') && (n.includes('aarch64') || n.includes('arm64')));
+          const macIntel = findAsset((n) => n.endsWith('.dmg') && (n.includes('x64') || n.includes('x86_64')));
+          const linuxDeb = findAsset((n) => n.endsWith('.deb'));
+          const linuxApp = findAsset((n) => n.endsWith('.appimage'));
+
+          const bind = (id, asset) => {
+            const el = document.getElementById(id);
+            if (el && asset) el.href = asset.browser_download_url;
+          };
+
+          bind('win-exe', winExe);
+          bind('win-msi', winMsi);
+          bind('mac-arm', macArm);
+          bind('mac-intel', macIntel);
+          bind('linux-deb', linuxDeb);
+          bind('linux-appimage', linuxApp);
+
+          const best =
+            os === 'windows'
+              ? winExe || winMsi
+              : os === 'macos'
+              ? macArm || macIntel
+              : linuxDeb || linuxApp;
+
+          if (best) {
+            primaryBtn.href = best.browser_download_url;
+          }
+        } catch {
+          // keep Releases fallback URL
+        }
+      })();
+    </script>
+  </body>
+</html>
