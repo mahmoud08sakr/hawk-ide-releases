@@ -162,6 +162,89 @@
         color: var(--muted);
       }
 
+      .quick-install-banner {
+        display: none;
+        width: 100%;
+        max-width: 680px;
+        margin-top: 10px;
+        background: var(--surface);
+        border: 1px solid rgba(91, 140, 255, 0.45);
+        border-radius: 12px;
+        padding: 14px 16px;
+        text-align: left;
+      }
+
+      .quick-install-banner.visible {
+        display: block;
+      }
+
+      .quick-install-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .quick-install-badge {
+        font-size: 11px;
+        color: var(--success);
+        background: rgba(61, 214, 165, 0.14);
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+
+      .cmd-copy-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #070b12;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 10px;
+      }
+
+      .cmd-copy-box code {
+        flex: 1;
+        background: transparent;
+        border: none;
+        padding: 0;
+        font-size: 12px;
+        color: #93c5fd;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .copy-btn {
+        background: var(--accent);
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background 0.14s ease;
+      }
+
+      .copy-btn:hover {
+        background: #74a0ff;
+      }
+
+      .copy-btn.copied {
+        background: #16a34a;
+      }
+
+      .quick-install-sub {
+        margin-top: 6px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
       .os-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -341,6 +424,22 @@
           <span class="detected-note" id="detected-note">
             Detecting your operating system…
           </span>
+
+          <div id="mac-quick-install" class="quick-install-banner">
+            <div class="quick-install-title">
+              <span>Recommended for macOS — 1-Line Instant Install</span>
+              <span class="quick-install-badge">Opens directly · No Gatekeeper warning</span>
+            </div>
+            <div class="cmd-copy-box">
+              <code id="install-cmd-hero">curl -fsSL https://mahmoud08sakr.github.io/hawk-ide-releases/install.sh | bash</code>
+              <button type="button" class="copy-btn" data-copy-target="install-cmd-hero">
+                Copy
+              </button>
+            </div>
+            <div class="quick-install-sub">
+              Open Terminal on Mac, paste this command, press Enter — it installs Hawk IDE into Applications and launches it automatically.
+            </div>
+          </div>
         </div>
       </section>
 
@@ -368,7 +467,15 @@
             <span class="os-title">macOS</span>
             <span class="os-tag">Apple Silicon & Intel</span>
           </div>
-          <p class="os-desc">Drag Hawk IDE into Applications from the native .dmg image.</p>
+          <p class="os-desc">
+            Best experience: run the 1-line installer in Terminal (opens directly with no Gatekeeper warning), or download the .dmg manually.
+          </p>
+          <div class="cmd-copy-box" style="margin-bottom: 4px;">
+            <code id="install-cmd-card">curl -fsSL https://mahmoud08sakr.github.io/hawk-ide-releases/install.sh | bash</code>
+            <button type="button" class="copy-btn" data-copy-target="install-cmd-card">
+              Copy
+            </button>
+          </div>
           <div class="dl-list" id="links-macos">
             <a class="dl-btn" href="#" id="mac-arm">
               <span>Apple Silicon (.dmg)</span>
@@ -472,6 +579,29 @@
         const os = detectOS();
         const card = document.getElementById('card-' + os);
         if (card) card.classList.add('recommended');
+
+        if (os === 'macos') {
+          document.getElementById('mac-quick-install')?.classList.add('visible');
+        }
+
+        document.querySelectorAll('.copy-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const targetId = btn.getAttribute('data-copy-target');
+            const codeEl = targetId ? document.getElementById(targetId) : null;
+            if (!codeEl) return;
+            try {
+              await navigator.clipboard.writeText(codeEl.textContent.trim());
+              btn.textContent = 'Copied!';
+              btn.classList.add('copied');
+              setTimeout(() => {
+                btn.textContent = 'Copy';
+                btn.classList.remove('copied');
+              }, 1800);
+            } catch {
+              // ignore
+            }
+          });
+        });
 
         const osNames = { windows: 'Windows', macos: 'macOS', linux: 'Linux' };
         document.getElementById('detected-note').textContent =
